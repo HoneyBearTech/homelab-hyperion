@@ -142,6 +142,13 @@ All notable changes to homelab-hyperion are documented here. The format follows
 
 ### Changed
 
+- Steerhouse 0.12.0 replaces 0.11.0 (backend and frontend images, pinned by tag and digest; the digests are the ones
+  in the release's signed `images.txt`). Runs and playbook checks now stop, naming the file, on a repository vars
+  file over 256 KiB (or 4 MiB in all), on a file nested too deeply to check for secrets, or on YAML merge keys that
+  would copy more than 100,000 entries, where they used to go ahead with those secrets unhidden. The run form can
+  show the SSH keys a playbook's `authorized_key` tasks would install, and wide screens get wider list pages and a
+  Compact density. No database migrations and no new settings; Steerhouse's own `deploy/compose.yaml` changed only
+  its image tags.
 - **Renovate replaces Dependabot for version updates.** `.github/dependabot.yml` is gone; Renovate
   (`.github/renovate.json5`) proposes updates on a Monday schedule and merges patch, minor and major updates and image
   rebuilds once every required check passes, as before. New versions wait three days after their release where the
