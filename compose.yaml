@@ -237,7 +237,7 @@ services:
       - ${CONFIG_ROOT:?set CONFIG_ROOT in .env}/minecraft/config:/data
 
   # --- Steerhouse (Ansible playbooks from a web UI) -------------------------------------------------------------
-  # From Steerhouse's own deploy/compose.yaml (v0.11.0), without its database and its `monitoring` profile: the
+  # From Steerhouse's own deploy/compose.yaml (v0.12.0), without its database and its `monitoring` profile: the
   # database is on a PostgreSQL server outside this stack, which the API reaches with the URL in its database_url
   # secret (docs/installing.md#steerhouse); Argus, on another host, scrapes the API's metrics and reads the read-only
   # `analytics` views on that server. Steerhouse holds the SSH keys and vault passwords of the machines it manages:
@@ -251,7 +251,7 @@ services:
   # with METRICS_TOKEN (steerhouse.env); the internal worker API (8001) is never published.
   steerhouse:
     <<: *hardened
-    image: honeybeartech/steerhouse-backend:0.11.0@sha256:38db591deefde311e1f265539934d1b68eb3c9077c1d491b42798fae31fe5809
+    image: honeybeartech/steerhouse-backend:0.12.0@sha256:e09cdcdd4002a066f88e7d652afd536a6cd840c67fda72b4945f05a40f14196f
     container_name: steerhouse
     # Its images are published for linux/amd64 only (elsewhere, such as on a Mac, they run emulated).
     platform: linux/amd64
@@ -318,7 +318,7 @@ services:
   # has no secrets and no database, only the API's internal port and the Galaxy content, read-only.
   steerhouse-worker:
     <<: *hardened
-    image: honeybeartech/steerhouse-backend:0.11.0@sha256:38db591deefde311e1f265539934d1b68eb3c9077c1d491b42798fae31fe5809
+    image: honeybeartech/steerhouse-backend:0.12.0@sha256:e09cdcdd4002a066f88e7d652afd536a6cd840c67fda72b4945f05a40f14196f
     container_name: steerhouse-worker
     # Its images are published for linux/amd64 only (elsewhere, such as on a Mac, they run emulated).
     platform: linux/amd64
@@ -383,7 +383,7 @@ services:
   # trusted-proxy settings (TRUSTED_PROXIES) into /etc/nginx/conf.d when it starts.
   steerhouse-frontend:
     <<: *hardened
-    image: honeybeartech/steerhouse-frontend:0.11.0@sha256:e4519468d856ee752e17cf4c5478f8230ec9644b929ad2ce551d28117568ac4c
+    image: honeybeartech/steerhouse-frontend:0.12.0@sha256:da3d87e3b77645e2239e9414c7cf4cb290b694517f908782fcc3965f0f9ccada
     container_name: steerhouse-frontend
     # Its images are published for linux/amd64 only (elsewhere, such as on a Mac, they run emulated).
     platform: linux/amd64
