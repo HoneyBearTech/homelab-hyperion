@@ -34,7 +34,7 @@ come from their own projects; this stack doesn't include or manage them.
 | Actor | Does |
 | --- | --- |
 | Maintainer | Merges pull requests (a merge deploys), tags releases, configures each service in its web UI |
-| Renovate | Opens a pull request when an image (tag and digest), a check tool, a pre-commit hook or an Action has a new version, three days after its release; patch, minor and major updates are auto-merged once the checks pass |
+| Renovate | Opens a pull request when an image (tag and digest), a check tool, a pre-commit hook or an Action has a new version, three days after its release; updates are auto-merged once the checks pass, except new major versions of the apps, which the maintainer merges |
 | CI | Lints, scans for secrets, tests the checker, resolves the Compose file, enforces the policy and smoke-tests the stack on amd64 on every pull request |
 | Pull agent | On the maintainer's server, about every 90 seconds: fetches `main` and, when it moved, fast-forwards the checkout and runs `docker compose pull` and `docker compose up -d` (it lives in the maintainer's private orchestration repository) |
 | Release workflow | On a version tag: checks the policy, writes the SBOM, signs the checksums, publishes the GitHub Release |
@@ -77,9 +77,9 @@ Docker volume. Neither downloads nor incomplete storage is archived.
    server's own version, set in `compose.yaml`, is changed by hand the same way.
 2. CI resolves the Compose file, runs the policy check and the smoke test; the maintainer reads the service's
    release notes.
-3. The pull request is squash-merged (automatically for Renovate's patch, minor and major updates and image
-   rebuilds, once every check passes, with the nightly backup behind them; by the maintainer, after a backup, for
-   any other change that can migrate data, such as the Minecraft server's version).
+3. The pull request is squash-merged (automatically for Renovate's updates and image rebuilds, once every check
+   passes, with the nightly backup behind them; by the maintainer, after a backup, for new major versions of the apps
+   and any other change that can migrate data, such as the Minecraft server's version).
 4. Within about 90 seconds the pull agent on the host sees `main` move, fast-forwards its checkout and runs
    `docker compose pull && docker compose up -d --remove-orphans --wait`
    ([upgrading.md](upgrading.md#following-main)). A rollback is a revert pull request, deployed the same way.

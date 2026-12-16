@@ -48,17 +48,18 @@ a tool's new dependencies and all hashes come with the pull request.
 
 ## Tracking dependencies
 
-- **Renovate** ([`.github/renovate.json5`](../.github/renovate.json5)) checks weekly (Mondays, 06:00 to 10:00 UTC)
-  for new image versions in the Compose file, new tool versions (re-locking `requirements-dev.txt` with
-  pip-compile), new Action versions, new pre-commit hook versions and new digests of the images that workflow steps,
-  the GitLab pipeline and the scripts run, and opens a pull request for each. It reads `compose.yaml`,
-  `requirements-dev.txt`, the workflows, `.gitlab-ci.yml`, `.pre-commit-config.yaml`, and the images pinned in
-  `.github/workflows/` and `scripts/*.sh`, and nothing else. Its commits are made through GitHub's API, so they're
-  signed, and carry a DCO sign-off. Dependabot alerts stay on; Dependabot no longer opens version updates.
-- **Patch, minor and major updates merge automatically**: Renovate turns on GitHub's auto-merge for each of its
-  pull requests, so they're squash-merged once every required check has passed (CI with the Compose policy check and
-  the smoke test, CodeQL, dependency review, DCO). Nothing skips a check, and a failing update stays open for the
-  maintainer.
+- **Renovate** ([`.github/renovate.json5`](../.github/renovate.json5)) checks weekly (all of Monday, UTC: it runs only
+  every few hours, or once a day, so a shorter window can pass without a run) for new image versions in the Compose
+  file, new tool versions (re-locking `requirements-dev.txt` with pip-compile), new Action versions, new pre-commit
+  hook versions and new digests of the images that workflow steps, the GitLab pipeline and the scripts run, and opens a
+  pull request for each. It reads `compose.yaml`, `requirements-dev.txt`, the workflows, `.gitlab-ci.yml`,
+  `.pre-commit-config.yaml`, and the images pinned in `.github/workflows/` and `scripts/*.sh`, and nothing else. Its
+  commits are made through GitHub's API, so they're signed, and carry a DCO sign-off. Dependabot alerts stay on;
+  Dependabot no longer opens version updates.
+- **Updates merge automatically**, except new major versions of the apps (below): Renovate turns on GitHub's auto-merge
+  for each of its pull requests, so they're squash-merged once every required check has passed (CI with the Compose
+  policy check and the smoke test, CodeQL, dependency review, DCO). Nothing skips a check, and a failing update stays
+  open for the maintainer.
 - **Image rebuilds are proposed, and merge, like any other update**: a new digest under the same tag (a rebuild of
   the same app version, with newer base packages), except that they skip the three-day wait (below).
 - **A new version waits three days after its release** (`minimumReleaseAge`, where the registry reports a release
@@ -83,18 +84,19 @@ a tool's new dependencies and all hashes come with the pull request.
   whenever players' clients need a newer one, since Bedrock clients usually join only a server of their own
   version. `dependabot/fetch-metadata` isn't updated either: only the idle
   `.github/workflows/dependabot-auto-merge.yml` uses it, and nothing triggers that workflow any more.
-- **Major updates merge automatically too** (owner 2026-10-14), once the same checks pass, and reach the
-  maintainer's server unattended. A new major version can migrate its data one way, so a revert alone doesn't undo
-  it: the nightly backup is the way back (`scripts/restore.sh`).
+- **A new major version of an app waits for the maintainer** (since 2026-12-16; they merged automatically before):
+  Renovate opens its pull request and never merges it. It can migrate its data one way, so a revert alone doesn't undo
+  it: read the release notes and take a backup before merging (`scripts/restore.sh` is the way back). Majors of the
+  tools, hooks, Actions and CI images still merge automatically.
 - **linuxserver.io images are pinned by their `version-<app version>` tag**
   (`prowlarr:version-2.7.0.5723@sha256:…`), which always points at the newest build of that app version; Renovate
   reads it with a version scheme of its own (`packageRules` in its configuration) and never proposes the build tags
   (`2.7.0.5723-ls163`). With the `version-` tag it proposes both new app versions and rebuilds (a new digest under
   the same tag). socket-proxy uses its bare version tag (`3.4.8`) for the same reason.
 - **A merge deploys.** The maintainer's server follows `main` with a pull agent, so every merge, the automatic
-  ones included, reaches it within about two minutes ([upgrading.md](upgrading.md#following-main)). Major updates,
-  which can migrate data, therefore deploy unattended with the nightly backup behind them; the changes merged by
-  hand (the Minecraft server's version, a new qBittorrent version) get a backup first.
+  ones included, reaches it within about two minutes ([upgrading.md](upgrading.md#following-main)). The changes
+  merged by hand (a new major version of an app, the Minecraft server's version, a new qBittorrent version) get a
+  backup first.
 - **Dependency review** blocks a pull request that adds or changes a Python or Actions dependency with a known
   vulnerability of moderate severity or higher, or a license outside the allowlist.
 - **Nothing on the host updates from a registry.** Auto-updaters such as Watchtower are not used: they would run
