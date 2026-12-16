@@ -50,7 +50,7 @@ mirror:
 compose-config:
   extends: .checks
   stage: config
-  image: docker:29.8.2-cli@sha256:35cfcf893c20f2931f4909151b5407aaaeab711277de7ce8b8f521f095d54c32
+  image: docker:29.10.1-cli@sha256:960ff7847fdf81be967b26b92fb38d89a2c887452d9c4e235e82b39737183967
   # Resolving the file needs the Minecraft EULA accepted (compose.yaml refuses an empty MINECRAFT_EULA); this only
   # reads the file, nothing runs. The variable overrides the empty value in .env.example.
   variables:
