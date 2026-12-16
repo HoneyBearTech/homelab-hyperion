@@ -29,7 +29,7 @@ repos:
         args: [--check]
         types_or: [python, pyi]
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.45.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint
         language_version: system
