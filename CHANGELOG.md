@@ -142,6 +142,9 @@ All notable changes to homelab-hyperion are documented here. The format follows
 
 ### Changed
 
+- Renovate may open its weekly updates during the whole of Monday instead of only 06:00 to 10:00 UTC, a window
+  its runs could miss. New major versions of the apps no longer merge by themselves: Renovate opens the pull
+  request and the maintainer merges it.
 - Steerhouse 0.12.0 replaces 0.11.0 (backend and frontend images, pinned by tag and digest; the digests are the ones
   in the release's signed `images.txt`). Runs and playbook checks now stop, naming the file, on a repository vars
   file over 256 KiB (or 4 MiB in all), on a file nested too deeply to check for secrets, or on YAML merge keys that

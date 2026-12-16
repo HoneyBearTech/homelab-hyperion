@@ -8,8 +8,8 @@ automatically instead, where the merge is the upgrade ([Following `main`](#follo
 ## Before you upgrade
 
 1. Read the release notes (the `CHANGELOG.md` section) for every release between yours and the new one, and
-   the services' own release notes for any major version bump: Renovate's major updates merge automatically, so
-   they arrive without a separate review. Anything under **Upgrading** needs action.
+   the services' own release notes for any major version bump: Renovate never merges a new major version
+   of an app, so its pull request waits for you. Anything under **Upgrading** needs action.
 2. Verify the new release ([verifying-releases.md](verifying-releases.md)).
 3. If the release changes the **Minecraft server version**, warn the players: the worlds are upgraded when the
    new server first opens them and can't be opened by the old one again, and clients may need to update too.
