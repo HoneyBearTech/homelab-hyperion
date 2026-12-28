@@ -195,7 +195,7 @@ services:
   # directory; the image rewrites only the ones set below.
   minecraft:
     <<: *hardened
-    image: itzg/minecraft-bedrock-server:2026.12.0@sha256:3dedf71ad74825736d20b6ee351f21546f6cd7fac1241a64e75bc1f54f058046
+    image: itzg/minecraft-bedrock-server:2026.12.2@sha256:d69fe0e4e1af551fcf3191800d35e4417002e89c5c69da07a03ead9585f58ed3
     container_name: minecraft
     # Its entrypoint starts as root and switches to UID:GID before it downloads or runs the server, which needs
     # these two of Docker's default capabilities; everything after runs as UID:GID.
