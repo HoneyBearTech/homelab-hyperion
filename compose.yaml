@@ -412,7 +412,7 @@ services:
   # restart and stop containers and nothing else. Optional restart notices go to a webhook from autoheal.env.
   autoheal:
     <<: *hardened
-    image: willfarrell/autoheal:latest@sha256:6f4438377091637d166e02af1bef92286919303a7800496c7f6f4ec2965113eb
+    image: willfarrell/autoheal:latest@sha256:e02f2334e3f06f624c416b39ada66d377cc2b4707c30eadddc4efdd7942a3579
     container_name: autoheal
     restart: unless-stopped
     read_only: true
